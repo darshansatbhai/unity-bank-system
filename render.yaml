@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: unity-bank-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: BANK_DB_URL
+        sync: false
+      - key: BANK_DB_USERNAME
+        sync: false
+      - key: BANK_DB_PASSWORD
+        sync: false

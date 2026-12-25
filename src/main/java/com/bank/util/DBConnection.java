@@ -49,6 +49,21 @@ public class DBConnection {
             username = getSetting(props, "db.username", "bank.db.username", "BANK_DB_USERNAME");
             password = getSetting(props, "db.password", "bank.db.password", "BANK_DB_PASSWORD");
 
+            // Cloud PaaS convenience: support Railway/managed MySQL env vars if BANK_DB_* is unset
+            String mysqlHost = System.getenv("MYSQLHOST");
+            if (mysqlHost != null && !mysqlHost.isBlank()
+                    && (System.getenv("BANK_DB_URL") == null || System.getenv("BANK_DB_URL").isBlank())) {
+                String mysqlPort = envOrDefault("MYSQLPORT", "3306");
+                String mysqlDb = envOrDefault("MYSQLDATABASE", "railway");
+                url = "jdbc:mysql://" + mysqlHost.trim() + ":" + mysqlPort + "/" + mysqlDb
+                        + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata";
+                username = envOrDefault("MYSQLUSER", username);
+                String mysqlPass = System.getenv("MYSQLPASSWORD");
+                if (mysqlPass != null) {
+                    password = mysqlPass;
+                }
+            }
+
             if (url == null || url.isBlank()) {
                 throw new SQLException("Database URL is missing. Set BANK_DB_URL or db.url in db.properties.");
             }
@@ -82,6 +97,11 @@ public class DBConnection {
             value = props.getProperty(propertyKey);
         }
         return value == null ? null : value.trim();
+    }
+
+    private static String envOrDefault(String name, String fallback) {
+        String value = System.getenv(name);
+        return (value == null || value.isBlank()) ? fallback : value.trim();
     }
 
     // Returns a pooled JDBC Connection wrapped in a proxy whose close() returns it to the pool
