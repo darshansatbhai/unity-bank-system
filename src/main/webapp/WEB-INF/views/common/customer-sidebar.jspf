@@ -1,0 +1,26 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %><%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<c:set var="nav" value="${requestScope['jakarta.servlet.forward.servlet_path']}"/>
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="side-label">Banking</div>
+  <a class="side-link${nav == '/dashboard' ? ' active' : ''}" href="${pageContext.request.contextPath}/dashboard"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Dashboard</a>
+  <a class="side-link${nav == '/accounts' ? ' active' : ''}" href="${pageContext.request.contextPath}/accounts"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>My Accounts</a>
+  <a class="side-link${nav == '/upi' ? ' active' : ''}" href="${pageContext.request.contextPath}/upi"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Unity Pay (UPI &amp; QR)</a>
+  <a class="side-link${nav == '/transfer' ? ' active' : ''}" href="${pageContext.request.contextPath}/transfer"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>Bank Transfer</a>
+  <a class="side-link${nav == '/beneficiaries' ? ' active' : ''}" href="${pageContext.request.contextPath}/beneficiaries"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Beneficiaries</a>
+  <a class="side-link${nav == '/transactions' ? ' active' : ''}" href="${pageContext.request.contextPath}/transactions"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>Statements &amp; History</a>
+  <div class="side-label">Products</div>
+  <a class="side-link${nav == '/deposit' ? ' active' : ''}" href="${pageContext.request.contextPath}/deposit"><svg class="icon" aria-hidden="true"><use href="#i-deposit"/></svg>Deposit Cash (Demo)</a>
+  <a class="side-link${nav == '/withdraw' ? ' active' : ''}" href="${pageContext.request.contextPath}/withdraw"><svg class="icon" aria-hidden="true"><use href="#i-withdraw"/></svg>Withdraw Cash (Demo)</a>
+  <a class="side-link${nav == '/cards' ? ' active' : ''}" href="${pageContext.request.contextPath}/cards"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Debit &amp; Credit Cards</a>
+  <a class="side-link${nav == '/deposits' ? ' active' : ''}" href="${pageContext.request.contextPath}/deposits"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg>Fixed &amp; RD Deposits</a>
+  <a class="side-link${nav == '/loans' ? ' active' : ''}" href="${pageContext.request.contextPath}/loans"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg>Loans &amp; EMI</a>
+  <a class="side-link${nav == '/limits' ? ' active' : ''}" href="${pageContext.request.contextPath}/limits"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>Transaction Limits</a>
+  <div class="side-label">Records &amp; Support</div>
+  <a class="side-link${nav == '/documents' ? ' active' : ''}" href="${pageContext.request.contextPath}/documents"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Documents</a>
+  <a class="side-link${nav == '/kyc' ? ' active' : ''}" href="${pageContext.request.contextPath}/kyc"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Profile &amp; KYC</a>
+  <a class="side-link${nav == '/notifications' ? ' active' : ''}" href="${pageContext.request.contextPath}/notifications"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Notifications</a>
+  <a class="side-link${nav == '/support' ? ' active' : ''}" href="${pageContext.request.contextPath}/support"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Support &amp; Tickets</a>
+  <a class="side-link${nav == '/requests' ? ' active' : ''}" href="${pageContext.request.contextPath}/requests"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Account Requests</a>
+  <a class="side-link${nav == '/profile' ? ' active' : ''}" href="${pageContext.request.contextPath}/profile"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Settings &amp; PIN</a>
+  <a class="side-link" href="${pageContext.request.contextPath}/logout"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Sign Out</a>
+</aside>

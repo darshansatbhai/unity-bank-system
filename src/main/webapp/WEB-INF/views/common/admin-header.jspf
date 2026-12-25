@@ -1,0 +1,12 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %><%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<div class="proto-banner">UNITY BANK Operations Console &middot; Academic Prototype — Simulated Records Only</div>
+<header class="topbar">
+  <div class="topbar-start">
+    <button type="button" class="mobile-menu" data-menu-toggle aria-label="Open menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="${pageContext.request.contextPath}/admin/dashboard"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-nova"/></svg></span>Unity Bank <span class="badge"><c:out value="${empty sessionScope.loggedInAdmin.role ? 'ADMIN' : sessionScope.loggedInAdmin.role}"/></span></a>
+  </div>
+  <div class="topbar-end">
+    <a class="topbar-note" href="${pageContext.request.contextPath}/home">Public Site</a>
+    <div class="user-chip"><span class="avatar">A</span><span class="user-name"><c:out value="${sessionScope.loggedInAdmin.fullName}"/></span></div>
+  </div>
+</header>

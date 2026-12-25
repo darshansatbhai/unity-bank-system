@@ -1,0 +1,24 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %><%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<jsp:include page="icons.jspf"/>
+<div class="proto-banner">IMPORTANT: <strong>UNITY BANK</strong> is a fictional academic digital banking prototype — not an RBI-licensed bank. Do not use real funds, Aadhaar, PAN, or card details.</div>
+<header class="pub-header">
+  <div class="pub-header-inner">
+    <a class="brand" href="${pageContext.request.contextPath}/home"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-nova"/></svg></span>Unity Bank</a>
+    <nav class="pub-nav" aria-label="Public navigation">
+      <a href="${pageContext.request.contextPath}/home">Home</a>
+      <a href="${pageContext.request.contextPath}/about">About Us</a>
+      <a href="${pageContext.request.contextPath}/personal-banking">Personal</a>
+      <a href="${pageContext.request.contextPath}/business-banking">Business</a>
+      <a href="${pageContext.request.contextPath}/products/loans">Loans</a>
+      <a href="${pageContext.request.contextPath}/products/deposits">Deposits</a>
+      <a href="${pageContext.request.contextPath}/products/cards">Cards</a>
+      <a href="${pageContext.request.contextPath}/legal">Legal</a>
+      <a href="${pageContext.request.contextPath}/policies">Policies</a>
+      <a href="${pageContext.request.contextPath}/contact">Contact</a>
+    </nav>
+    <div class="pub-actions">
+      <a class="btn btn-sm btn-secondary" href="${pageContext.request.contextPath}/admin/login">Staff</a>
+      <a class="btn btn-sm btn-primary" href="${pageContext.request.contextPath}/login">Sign In</a>
+    </div>
+  </div>
+</header>

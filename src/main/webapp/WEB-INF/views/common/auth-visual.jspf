@@ -1,0 +1,15 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<jsp:include page="icons.jspf"/>
+<section class="auth-visual">
+  <a class="auth-brand" href="${pageContext.request.contextPath}/home"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-nova"/></svg></span>Unity Bank</a>
+  <div>
+    <h1>Banking with Trust. Growing Together.</h1>
+    <p>Explore a complete academic digital banking prototype featuring 500 synthetic demo customers, simulated ledger transfers, cards, fixed deposits, KYC verification, and watermarked PDF documents.</p>
+    <div class="auth-points">
+      <div class="auth-point"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Strictly separated Customer, Manager &amp; Admin portals</div>
+      <div class="auth-point"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Atomic simulated ledger with BCrypt &amp; CSRF protection</div>
+      <div class="auth-point"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>DEMO / NOT VALID watermarked PDF statements &amp; docs</div>
+    </div>
+  </div>
+  <div class="auth-tagline">Unity Bank &middot; Fictional academic prototype — not RBI-licensed.</div>
+</section>

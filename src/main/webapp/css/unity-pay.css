@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Unity Pay Universe — Standalone FamPay-style UPI App Design System
+   Distinct warm-stone / graphite / pine-emerald / antique-gold identity.
+   Strictly ZERO neon colors. CSP-safe, mobile-first, 60fps GPU motion.
+   ========================================================================== */
+:root {
+  --up-bg:        #f6f5f0;
+  --up-surface:   #ffffff;
+  --up-surface-2: #faf9f5;
+  --up-ink:       #141b19;
+  --up-ink-soft:  #3b4642;
+  --up-muted:     #66706c;
+  --up-line:      #e3e2dc;
+  --up-line-soft: #eeede8;
+
+  --up-dark:      #141b19;
+  --up-emerald:   #156947;
+  --up-emerald-d: #0f4e35;
+  --up-emerald-bg:#e8f4ee;
+  --up-gold:      #9f7225;
+  --up-gold-bg:   #f7f0e1;
+  --up-red:       #ad2938;
+  --up-red-bg:    #fcedef;
+
+  --up-ease:      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.unity-pay-body {
+  background: var(--up-bg);
+  color: var(--up-ink);
+  font: 400 14.5px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  margin: 0;
+  padding-bottom: 92px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dedicated Unity Pay Top Bar */
+.up-header {
+  position: sticky; top: 0; z-index: 40;
+  height: 62px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid var(--up-line);
+}
+.up-brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--up-dark); font-weight: 800; font-size: 18px; letter-spacing: -.02em;
+}
+.up-brand-mark {
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--up-dark); color: #efe3c6;
+}
+.up-brand-mark svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+
+.up-shell {
+  max-width: 960px; margin: 0 auto; padding: 20px 16px 32px;
+}
+
+/* Balance Hero Card (matte graphite-emerald, calm non-neon) */
+.up-hero {
+  position: relative; overflow: hidden;
+  padding: 20px 22px 16px; border-radius: 20px;
+  background: linear-gradient(145deg, #141b19 0%, #1d352c 100%);
+  color: #fff; margin-bottom: 14px;
+  box-shadow: 0 10px 28px rgba(20, 27, 25, .14);
+}
+.up-hero::after {
+  content: ""; position: absolute; right: -70px; top: -80px; width: 240px; height: 240px;
+  border-radius: 50%; border: 1px solid rgba(239, 227, 198, .12);
+  box-shadow: 0 0 0 36px rgba(255, 255, 255, .025); pointer-events: none;
+}
+.up-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
+.up-vpa-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .11); border: 1px solid rgba(255, 255, 255, .18);
+  font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #efe3c6;
+  cursor: pointer; transition: background .18s var(--up-ease);
+}
+.up-vpa-pill:hover { background: rgba(255, 255, 255, .19); }
+.up-bal-row { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; position: relative; z-index: 1; }
+.up-bal-amt { font-size: clamp(28px, 5vw, 38px); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.up-hero-sub { color: #b7c9c1; font-size: 12.5px; margin-top: 4px; position: relative; z-index: 1; }
+
+/* Quick Action Tile Row (FamPay / PhonePe grid) */
+.up-actions-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+}
+.up-action-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  padding: 14px 8px; border-radius: 14px; border: 1px solid var(--up-line);
+  background: var(--up-surface); color: var(--up-ink); font-size: 12px; font-weight: 600;
+  cursor: pointer; text-align: center;
+  transition: transform .2s var(--up-ease), border-color .2s, box-shadow .2s;
+}
+.up-action-tile:hover { transform: translateY(-2px); border-color: #c7cfc9; box-shadow: 0 6px 16px rgba(20, 27, 25, .07); }
+.up-action-tile:active { transform: scale(.96); }
+.up-tile-icon {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--up-emerald-bg); color: var(--up-emerald);
+}
+.up-tile-icon.is-gold { background: var(--up-gold-bg); color: var(--up-gold); }
+.up-tile-icon.is-dark { background: #eceee9; color: var(--up-dark); }
+
+/* Tabbed Panels inside Unity Pay Universe */
+.up-panel { display: none; }
+.up-panel.active { display: block; animation: upPanelIn .32s var(--up-ease) both; }
+@keyframes upPanelIn {
+  from { opacity: 0; transform: translateY(10px) scale(.992); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.up-card {
+  background: var(--up-surface); border: 1px solid var(--up-line); border-radius: 16px;
+  padding: 20px; margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(20, 27, 25, .04);
+}
+.up-card-title { font-size: 16px; font-weight: 700; color: var(--up-dark); margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* Contacts avatar row */
+.up-contacts-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.up-contacts-row::-webkit-scrollbar { display: none; }
+.up-contact-chip {
+  flex: 0 0 auto; width: 84px; border: 0; background: transparent; padding: 4px 2px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
+  color: var(--up-ink-soft); font-size: 11.5px; font-weight: 600;
+  transition: transform .18s var(--up-ease);
+}
+.up-contact-chip:hover { transform: translateY(-2px); color: var(--up-emerald); }
+.up-contact-avatar {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: #eceee8; color: var(--up-dark); font-size: 16px; font-weight: 700;
+  border: 1px solid var(--up-line);
+}
+
+/* Split Bill Checkable Friends */
+.up-split-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.up-split-friend {
+  display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+  border: 1px solid var(--up-line); border-radius: 10px; background: var(--up-surface-2);
+  cursor: pointer; font-size: 12.5px; transition: border-color .18s, background .18s;
+}
+.up-split-friend.is-checked { border-color: var(--up-emerald); background: var(--up-emerald-bg); }
+.up-split-friend input[type=checkbox] { accent-color: var(--up-emerald); width: 16px; height: 16px; flex: none; }
+.up-split-share { width: 82px !important; min-height: 30px !important; padding: 4px 6px !important; font-size: 12px !important; margin-left: auto; }
+
+/* QR Camera Scanner Box */
+.up-scanner-box {
+  position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1; margin: 0 auto 14px;
+  border-radius: 16px; overflow: hidden; background: #141b19;
+  display: grid; place-items: center; color: #cbd5d0; border: 2px solid var(--up-line);
+}
+.up-scanner-box video { width: 100%; height: 100%; object-fit: cover; display: none; }
+.up-scanner-box.is-live video { display: block; }
+.up-scanner-box.is-live .up-scanner-placeholder { display: none; }
+.up-scan-frame {
+  position: absolute; inset: 18%; border: 2px solid rgba(239, 227, 198, .75);
+  border-radius: 14px; pointer-events: none;
+}
+.up-scan-line {
+  position: absolute; left: 20%; right: 20%; height: 2px; top: 22%;
+  background: #e3c889; opacity: 0; pointer-events: none;
+}
+.up-scanner-box.is-live .up-scan-line { opacity: .9; animation: scanSweep 2.1s ease-in-out infinite; }
+@keyframes scanSweep { 0%, 100% { top: 22%; } 50% { top: 76%; } }
+
+/* Remove mobile blue tap highlight & accidental selection across Unity Pay controls */
+.up-action-tile, .up-dock-btn, .up-contact-chip, .up-vpa-pill, .up-split-friend {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Floating Bottom App Dock (Phone-native feel, zero GPU blur lag!) */
+.up-dock {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 45;
+  display: flex; align-items: center; gap: 4px; padding: 6px;
+  background: rgba(20, 27, 25, .97);
+  border-radius: 999px; box-shadow: 0 12px 28px rgba(20, 27, 25, .26);
+  max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
+}
+.up-dock::-webkit-scrollbar { display: none; }
+.up-dock-btn {
+  display: flex; align-items: center; gap: 6px; padding: 9px 14px;
+  border: 0; border-radius: 999px; background: transparent; color: #c7d1cc;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background .2s var(--up-ease), color .2s var(--up-ease), transform .16s var(--up-ease);
+}
+.up-dock-btn:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.up-dock-btn.active { background: var(--up-emerald); color: #fff; }
+.up-dock-btn .icon { width: 17px; height: 17px; }
+.up-dock-badge {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: var(--up-gold); color: #fff; font-size: 10.5px; font-weight: 700;
+}
+
+/* Full-screen Payment Success Celebration Animation Overlay */
+.pay-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(20, 27, 25, .66);
+  animation: overlayIn .18s ease both;
+}
+.pay-overlay[hidden] { display: none; }
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+.pay-sheet {
+  width: min(100%, 400px); background: #fff; border-radius: 22px;
+  padding: 28px 24px 24px; text-align: center;
+  box-shadow: 0 24px 60px rgba(10, 16, 14, .28);
+  animation: sheetPop .42s var(--up-ease) both;
+}
+@keyframes sheetPop {
+  from { opacity: 0; transform: translateY(24px) scale(.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pay-check-wrap { position: relative; width: 88px; height: 88px; margin: 0 auto 14px; }
+.pay-pulse {
+  position: absolute; inset: 0; border-radius: 50%; background: var(--up-emerald-bg);
+  animation: checkPulse 1.6s var(--up-ease) infinite;
+}
+@keyframes checkPulse {
+  0% { transform: scale(.86); opacity: .9; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+.pay-check-svg { position: relative; z-index: 1; width: 88px; height: 88px; }
+.pay-check-circle {
+  fill: var(--up-emerald); stroke: var(--up-emerald); stroke-width: 2;
+  transform-origin: center; animation: circleScale .36s var(--up-ease) both;
+}
+@keyframes circleScale { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.pay-check-tick {
+  fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 48; stroke-dashoffset: 48;
+  animation: drawTick .45s .22s var(--up-ease) forwards;
+}
+@keyframes drawTick { to { stroke-dashoffset: 0; } }
+
+.pay-amt { font-size: 34px; font-weight: 800; color: var(--up-dark); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin: 4px 0; }
+.pay-meta { background: var(--up-surface-2); border: 1px solid var(--up-line); border-radius: 12px; padding: 12px 14px; margin: 16px 0; text-align: left; font-size: 13px; display: grid; gap: 6px; }
+.pay-meta-row { display: flex; justify-content: space-between; gap: 10px; }
+.pay-meta-row span { color: var(--up-muted); }
+.pay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Responsive Unity Pay adjustments */
+@media (max-width: 720px) {
+  .up-actions-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .up-dock-btn span.lbl { display: none; }
+  .up-dock-btn { padding: 11px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .up-panel.active, .pay-overlay, .pay-sheet, .pay-pulse, .pay-check-circle, .pay-check-tick, .up-scan-line { animation: none !important; }
+  .pay-check-tick { stroke-dashoffset: 0; }
+}

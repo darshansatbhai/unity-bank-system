@@ -1,0 +1,58 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose Password | Unity Bank</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=20261225u3">
+</head>
+<body>
+<div class="auth-page">
+  <jsp:include page="../common/auth-visual.jspf"/>
+  <section class="auth-box-wrap">
+    <div class="auth-box">
+      <h2>Create a new password</h2>
+      <p>Choose a strong password for your Unity Bank account.</p>
+      <c:if test="${not empty successMessage}"><div class="alert alert-success" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span><c:out value="${successMessage}"/></span></div></c:if>
+      <c:if test="${not empty errorMessage}"><div class="alert alert-error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><c:out value="${errorMessage}"/></span></div></c:if>
+      <c:choose>
+        <c:when test="${tokenValid}">
+          <form method="post" action="${pageContext.request.contextPath}/reset-password">
+            <input type="hidden" name="token" value="<c:out value='${token}'/>">
+            <div class="field">
+              <label for="newPassword">New password</label>
+              <div class="input-group">
+                <input id="newPassword" type="password" name="newPassword" minlength="8" required autocomplete="new-password">
+                <button type="button" class="input-toggle" data-toggle-password="newPassword" aria-label="Show password"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </div>
+              <div class="strength-meter" data-strength-for="newPassword">
+                <div class="strength-track"><div class="strength-fill"></div></div>
+                <div class="strength-text">Enter at least 8 characters</div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirm new password</label>
+              <div class="input-group">
+                <input id="confirmPassword" type="password" name="confirmPassword" minlength="8" required autocomplete="new-password">
+                <button type="button" class="input-toggle" data-toggle-password="confirmPassword" aria-label="Show password"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Update password</button>
+          </form>
+        </c:when>
+        <c:otherwise>
+          <div class="alert alert-error" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>This reset link is invalid or expired. Request a new link.</span></div>
+          <a class="btn btn-primary btn-block" href="${pageContext.request.contextPath}/forgot-password">Request new link</a>
+        </c:otherwise>
+      </c:choose>
+      <div class="auth-links"><a href="${pageContext.request.contextPath}/login">&larr; Back to sign in</a></div>
+      <div class="auth-footer">Protected with BCrypt encryption and one-time reset tokens.</div>
+    </div>
+  </section>
+</div>
+<script src="${pageContext.request.contextPath}/js/app.js?v=20261225u3"></script>
+</body>
+</html>

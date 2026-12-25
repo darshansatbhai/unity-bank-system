@@ -1,0 +1,36 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<footer class="pub-footer">
+  <div class="pub-footer-inner">
+    <div>
+      <h4>UNITY BANK</h4>
+      <p>Banking with Trust. Growing Together.<br>Fictional Indian private banking concept built for academic demonstration.</p>
+    </div>
+    <div>
+      <h4>Banking</h4>
+      <a href="${pageContext.request.contextPath}/personal-banking">Personal Banking</a>
+      <a href="${pageContext.request.contextPath}/business-banking">Business Banking</a>
+      <a href="${pageContext.request.contextPath}/products/loans">Loans &amp; EMI</a>
+      <a href="${pageContext.request.contextPath}/products/deposits">Fixed &amp; RD Deposits</a>
+      <a href="${pageContext.request.contextPath}/products/cards">Debit &amp; Credit Cards</a>
+    </div>
+    <div>
+      <h4>Governance</h4>
+      <a href="${pageContext.request.contextPath}/legal">Legal Agreements (10)</a>
+      <a href="${pageContext.request.contextPath}/policies">Bank Policies (12)</a>
+      <a href="${pageContext.request.contextPath}/about">About Unity Bank</a>
+      <a href="${pageContext.request.contextPath}/contact">Branch Directory &amp; Contact</a>
+    </div>
+    <div>
+      <h4>Access Portals</h4>
+      <a href="${pageContext.request.contextPath}/login">Customer Sign In</a>
+      <a href="${pageContext.request.contextPath}/register">Open Demo Account</a>
+      <a href="${pageContext.request.contextPath}/admin/login">Manager &amp; Admin Portal</a>
+    </div>
+  </div>
+  <div class="pub-footer-bottom">
+    UNITY BANK &middot; Academic Digital Banking Prototype Only &middot; Not RBI-licensed &middot; No real deposits, payments, or identity verification.
+  </div>
+</footer>
+<script src="${pageContext.request.contextPath}/js/app.js?v=20261225u3"></script>
+</body>
+</html>

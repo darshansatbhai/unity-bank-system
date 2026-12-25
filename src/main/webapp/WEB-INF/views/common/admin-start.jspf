@@ -1,0 +1,17 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %><%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %><!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${pageTitle} | Unity Bank Admin</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=20261225u3">
+</head>
+<body>
+<jsp:include page="icons.jspf"/>
+<div class="app-shell">
+<jsp:include page="admin-header.jspf"/>
+<div class="app-body">
+<jsp:include page="admin-sidebar.jspf"/>
+<main class="main-area">
+<jsp:include page="alerts.jspf"/>

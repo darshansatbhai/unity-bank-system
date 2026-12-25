@@ -1,0 +1,18 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %><%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<div class="proto-banner">UNITY BANK &middot; Fictional Academic Prototype Only — Not an RBI-licensed bank. All accounts, transfers &amp; PDFs are DEMO / SIMULATED.</div>
+<header class="topbar">
+  <div class="topbar-start">
+    <button type="button" class="mobile-menu" data-menu-toggle aria-label="Open menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="${pageContext.request.contextPath}/dashboard"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-nova"/></svg></span>Unity Bank</a>
+  </div>
+
+  <nav class="universe-switch" aria-label="Switch between Bank and UPI app">
+    <a class="universe-opt is-bank active" href="${pageContext.request.contextPath}/dashboard"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-bank"/></svg><span class="lbl">Bank</span></a>
+    <a class="universe-opt is-pay" href="${pageContext.request.contextPath}/upi" data-universe-switch="pay"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-send"/></svg><span class="lbl">Unity Pay</span></a>
+  </nav>
+
+  <div class="topbar-end">
+    <a class="topbar-note" href="${pageContext.request.contextPath}/notifications">Alerts</a>
+    <div class="user-chip"><span class="avatar"><c:out value="${empty sessionScope.loggedInUser.fullName ? 'U' : sessionScope.loggedInUser.fullName.substring(0,1)}"/></span><span class="user-name"><c:out value="${sessionScope.loggedInUser.fullName}"/></span></div>
+  </div>
+</header>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0"
+         metadata-complete="false">
+
+    <display-name>Online Banking Management System</display-name>
+
+    <!-- ================= FILTERS =================
+         Filters are written here (and not with @WebFilter) because the ORDER of
+         the filters matters, and web.xml runs them exactly in the order written. -->
+
+    <!-- 1st: observability, correlation ID (X-Request-Id) & p50/p95/p99 latency -->
+    <filter>
+        <filter-name>ObservabilityFilter</filter-name>
+        <filter-class>com.bank.filter.ObservabilityFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>ObservabilityFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+
+    <!-- 2nd: security headers for every response (also for the error pages) -->
+    <filter>
+        <filter-name>SecurityHeadersFilter</filter-name>
+        <filter-class>com.bank.filter.SecurityHeadersFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>SecurityHeadersFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+        <dispatcher>ERROR</dispatcher>
+    </filter-mapping>
+
+    <!-- 3rd: rate limiter on auth, lookup API & simulated payment endpoints -->
+    <filter>
+        <filter-name>RateLimitFilter</filter-name>
+        <filter-class>com.bank.filter.RateLimitFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>RateLimitFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+
+    <!-- 4th: customer area and admin area stay separate -->
+    <filter>
+        <filter-name>RoleAccessFilter</filter-name>
+        <filter-class>com.bank.filter.RoleAccessFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>RoleAccessFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+
+    <!-- ================= SESSION ================= -->
+    <session-config>
+        <!-- minutes of no activity after which the session ends (15 minutes) -->
+        <session-timeout>15</session-timeout>
+        <cookie-config>
+            <!-- JavaScript can not read the session cookie (protects against XSS theft) -->
+            <http-only>true</http-only>
+            <attribute>
+                <attribute-name>SameSite</attribute-name>
+                <attribute-value>Lax</attribute-value>
+            </attribute>
+            <!-- When the project runs on HTTPS (real server), also add: <secure>true</secure> -->
+        </cookie-config>
+        <!-- session id only in a cookie, never in the URL -->
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- ================= WELCOME PAGE =================
+         http://localhost:8080/bank-system/  opens index.jsp, which sends the visitor to /login -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ================= ERROR PAGES =================
+         The pages are inside WEB-INF, so they can not be opened directly by the user. -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/views/error/403.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error/404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error/500.jsp</location>
+    </error-page>
+    <!-- Any uncaught Java exception also shows the 500 page (no technical details) -->
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/WEB-INF/views/error/500.jsp</location>
+    </error-page>
+
+    <!-- ================= JSP FRAGMENTS =================
+         Tomcat only compiles *.jsp / *.jspx by default. The shared layout fragments
+         (header, sidebar, alerts, footer ...) use the .jspf extension, so they must be
+         declared here or Tomcat would send their raw source (including ${...}) to the browser. -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
+</web-app>

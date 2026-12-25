@@ -1,0 +1,25 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %><%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<c:set var="nav" value="${requestScope['jakarta.servlet.forward.servlet_path']}"/>
+<aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+  <div class="side-label">Overview</div>
+  <a class="side-link${nav == '/admin/dashboard' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/dashboard"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>Overview &amp; Analytics</a>
+  <div class="side-label">Core Banking</div>
+  <a class="side-link${nav == '/admin/customers' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/customers"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Customers</a>
+  <a class="side-link${nav == '/admin/accounts' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/accounts"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Accounts</a>
+  <a class="side-link${nav == '/admin/transactions' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/transactions"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>Transactions</a>
+  <a class="side-link${nav == '/admin/kyc' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/kyc"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>KYC Verification</a>
+  <a class="side-link${nav == '/admin/cards' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/cards"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Card Management</a>
+  <a class="side-link${nav == '/admin/loans' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/loans"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg>Loan Management</a>
+  <a class="side-link${nav == '/admin/deposits' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/deposits"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg>Deposits (FD/RD)</a>
+  <a class="side-link${nav == '/admin/requests' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/requests"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Account Requests</a>
+  <div class="side-label">Governance</div>
+  <a class="side-link${nav == '/admin/documents' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/documents"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Documents</a>
+  <a class="side-link${nav == '/admin/complaints' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/complaints"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Complaints</a>
+  <a class="side-link${nav == '/admin/notifications' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/notifications"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Announcements</a>
+  <a class="side-link${nav == '/admin/content' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/content"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Legal &amp; Policies</a>
+  <a class="side-link${nav == '/admin/limits' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/limits"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>Limits Config</a>
+  <a class="side-link${nav == '/admin/health' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/health"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Health &amp; Readiness</a>
+  <a class="side-link${nav == '/admin/logs' ? ' active' : ''}" href="${pageContext.request.contextPath}/admin/logs"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Audit Logs</a>
+  <div class="side-label">Session</div>
+  <a class="side-link" href="${pageContext.request.contextPath}/admin/logout"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Sign Out</a>
+</aside>
