@@ -12,6 +12,15 @@
     <title>404 - Page Not Found | Unity Bank</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=20261225u3">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/error.css">
+
+<link rel="manifest" href="${pageContext.request.contextPath}/manifest.webmanifest">
+<link rel="apple-touch-icon" href="${pageContext.request.contextPath}/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0c1b30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Unity Bank">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/pwa.css?v=20261225u4">
 </head>
 <body class="error-page">
     <main class="error-card">

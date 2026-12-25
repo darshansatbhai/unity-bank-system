@@ -239,12 +239,23 @@ document.addEventListener('DOMContentLoaded', function () {
   var paySplitBtn = document.getElementById('paySplitBtn');
   var payShareBtn = document.getElementById('payShareBtn');
 
+  function closePayOverlay(afterFn) {
+    if (!payOverlay) { if (afterFn) { afterFn(); } return; }
+    payOverlay.classList.add('is-closing');
+    setTimeout(function () {
+      payOverlay.hidden = true;
+      payOverlay.classList.remove('is-closing');
+      if (afterFn) { afterFn(); }
+    }, 220);
+  }
+
   if (payDoneBtn && payOverlay) {
     payDoneBtn.addEventListener('click', function () {
-      payOverlay.hidden = true;
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState({}, '', window.location.pathname);
-      }
+      closePayOverlay(function () {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+      });
     });
   }
   if (paySplitBtn && payOverlay) {
@@ -253,15 +264,16 @@ document.addEventListener('DOMContentLoaded', function () {
       var note = (paySplitBtn.getAttribute('data-note') || 'Shared payment')
         .replace(/^UPI\s+(Bill\/QR|Collect|Payment):\s*/i, '')
         .slice(0, 70);
-      payOverlay.hidden = true;
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState({}, '', window.location.pathname + '?tab=split');
-      }
-      if (splitTotal && amt) { splitTotal.value = amt; }
-      var st = document.getElementById('splitTitle');
-      if (st) { st.value = note; }
-      activateTab('split');
-      updateSplitUI();
+      closePayOverlay(function () {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, '', window.location.pathname + '?tab=split');
+        }
+        if (splitTotal && amt) { splitTotal.value = amt; }
+        var st = document.getElementById('splitTitle');
+        if (st) { st.value = note; }
+        activateTab('split');
+        updateSplitUI();
+      });
     });
   }
   if (payShareBtn) {

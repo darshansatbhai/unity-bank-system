@@ -112,4 +112,10 @@
         </jsp-property-group>
     </jsp-config>
 
+    <!-- ================= PWA MANIFEST MIME TYPE ================= -->
+    <mime-mapping>
+        <extension>webmanifest</extension>
+        <mime-type>application/manifest+json</mime-type>
+    </mime-mapping>
+
 </web-app>

@@ -11,6 +11,15 @@
 <title>Unity Pay — UPI, QR &amp; Split Bills</title>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=20261225u3">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/unity-pay.css?v=20261225u3">
+
+<link rel="manifest" href="${pageContext.request.contextPath}/manifest.webmanifest">
+<link rel="apple-touch-icon" href="${pageContext.request.contextPath}/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#141b19">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Unity Pay">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/pwa.css?v=20261225u4">
 </head>
 <body class="unity-pay-body">
 <c:set var="activeTab" value="${param.tab == 'scan' || param.tab == 'split' || param.tab == 'requests' || param.tab == 'qr' || param.tab == 'history' ? param.tab : 'home'}"/>
@@ -396,6 +405,7 @@
 </c:if>
 
 <script src="${pageContext.request.contextPath}/js/app.js?v=20261225u3"></script>
-<script src="${pageContext.request.contextPath}/js/unity-pay.js?v=20261225u3"></script>
+<script src="${pageContext.request.contextPath}/js/unity-pay.js?v=20261225u4"></script>
+<script src="${pageContext.request.contextPath}/js/pwa.js?v=20261225u4"></script>
 </body>
 </html>

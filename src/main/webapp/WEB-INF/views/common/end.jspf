@@ -9,5 +9,6 @@
 </footer>
 </div>
 <script src="${pageContext.request.contextPath}/js/app.js?v=20261225u3"></script>
+<script src="${pageContext.request.contextPath}/js/pwa.js?v=20261225u4"></script>
 </body>
 </html>

@@ -1,0 +1,56 @@
+{
+  "name": "Unity Bank & Unity Pay",
+  "short_name": "Unity Bank",
+  "description": "Two-universe digital banking & simulated UPI, QR & split bills academic prototype.",
+  "start_url": "./dashboard?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0c1b30",
+  "theme_color": "#0c1b30",
+  "categories": ["finance", "education"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Unity Pay (UPI)",
+      "short_name": "Unity Pay",
+      "description": "Instant simulated UPI, QR scan & split bills",
+      "url": "./upi",
+      "icons": [{ "src": "./icons/icon-pay-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Scan QR Code",
+      "short_name": "Scan QR",
+      "description": "Open the Unity Pay camera QR scanner",
+      "url": "./upi?tab=scan",
+      "icons": [{ "src": "./icons/icon-pay-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Deposit Money",
+      "short_name": "Deposit",
+      "description": "Add funds to your active account",
+      "url": "./deposit",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
