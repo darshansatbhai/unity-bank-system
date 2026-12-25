@@ -8,14 +8,14 @@ USE bank_management_system;
 
 -- 1. Support ADMIN and MANAGER roles in admin table
 ALTER TABLE admin
-    ADD COLUMN IF NOT EXISTS role ENUM('ADMIN','MANAGER') NOT NULL DEFAULT 'ADMIN' AFTER email;
+    ADD COLUMN role ENUM('ADMIN','MANAGER') NOT NULL DEFAULT 'ADMIN' AFTER email;
 
 -- 2. Expand accounts for Salary & Senior Citizen Savings + UBDEMO account numbers + Branch code
 ALTER TABLE accounts
     MODIFY COLUMN account_number VARCHAR(20) NOT NULL,
     MODIFY COLUMN account_type ENUM('SAVINGS','CURRENT','SALARY','SENIOR_SAVINGS') NOT NULL,
-    ADD COLUMN IF NOT EXISTS branch_code VARCHAR(16) NOT NULL DEFAULT 'UB001' AFTER interest_rate,
-    ADD COLUMN IF NOT EXISTS is_demo BOOLEAN NOT NULL DEFAULT TRUE AFTER opened_date;
+    ADD COLUMN branch_code VARCHAR(16) NOT NULL DEFAULT 'UB001' AFTER interest_rate,
+    ADD COLUMN is_demo BOOLEAN NOT NULL DEFAULT TRUE AFTER opened_date;
 
 -- 3. Allow UBDEMO account numbers in beneficiaries
 ALTER TABLE beneficiaries
@@ -33,7 +33,7 @@ VALUES
 
 -- 5. Expand users with stable demo customer code (e.g. CUS100001) & primary flag
 ALTER TABLE users
-    ADD COLUMN IF NOT EXISTS customer_code VARCHAR(20) NULL AFTER user_id;
+    ADD COLUMN customer_code VARCHAR(20) NULL AFTER user_id;
 
 -- Backfill existing users with deterministic customer codes
 UPDATE users SET customer_code = CONCAT('CUS', 100000 + user_id) WHERE customer_code IS NULL;
