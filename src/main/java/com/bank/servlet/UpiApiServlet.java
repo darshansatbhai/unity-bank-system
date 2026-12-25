@@ -49,6 +49,7 @@ public class UpiApiServlet extends HttpServlet {
             res.getWriter().write("{\"status\":\"" + (dbOk ? "UP" : "DOWN")
                     + "\",\"db\":\"" + (dbOk ? "OK" : "ERROR")
                     + "\",\"dbLatencyMs\":" + dbMs
+                    + ",\"bootstrap\":\"" + com.bank.util.DatabaseBootstrapListener.STATUS.replace("\"", "'") + "\""
                     + ",\"uptimeSec\":" + RequestMetrics.getUptimeSeconds()
                     + ",\"requests\":" + RequestMetrics.getTotalRequests()
                     + ",\"errors5xx\":" + RequestMetrics.getError5xx()

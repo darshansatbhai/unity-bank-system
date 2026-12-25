@@ -28,40 +28,90 @@ import java.util.List;
 public class DatabaseBootstrapListener implements ServletContextListener {
 
     private static final String SQL_DIR = "/opt/unity-sql";
+    public static volatile String STATUS = "NOT_RUN";
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
         File dir = new File(SQL_DIR);
         if (!dir.isDirectory()) {
+            STATUS = "SKIPPED_NO_SQL_DIR";
             return; // local dev outside Docker
         }
 
+        STATUS = "CHECKING";
         System.out.println("[unity-db-bootstrap] Checking cloud database schema...");
         try (Connection con = waitForConnection()) {
             if (con == null) {
+                STATUS = "ERR_NO_DB_CONNECTION";
                 System.err.println("[unity-db-bootstrap] ERROR: Could not connect to database after retries.");
                 return;
             }
             con.setAutoCommit(true);
 
-            if (!hasTable(con, "users")) {
-                runSqlFile(con, new File(dir, "database.sql"));
-            }
-            if (!hasColumn(con, "users", "customer_code")) {
-                runSqlFile(con, new File(dir, "database_unity_upgrade.sql"));
-            }
-            if (countUsers(con) < 10) {
-                runSqlFile(con, new File(dir, "database_unity_seed_500.sql"));
-            }
-            if (!hasTable(con, "upi_handles")) {
-                runSqlFile(con, new File(dir, "database_upi_prod_upgrade.sql"));
+            String step = "database.sql";
+            try {
+                if (!hasTable(con, "users")) {
+                    STATUS = "RUNNING_" + step;
+                    runSqlFile(con, new File(dir, step));
+                }
+                step = "database_unity_upgrade.sql";
+                if (!hasColumn(con, "users", "customer_code") || !hasTable(con, "branches") || !hasTable(con, "legal_documents")) {
+                    STATUS = "RUNNING_" + step;
+                    runSqlFile(con, new File(dir, step));
+                }
+                step = "database_unity_seed_500.sql";
+                if (countUsers(con) < 10) {
+                    STATUS = "RUNNING_" + step;
+                    runSqlFile(con, new File(dir, step));
+                }
+                step = "database_upi_prod_upgrade.sql";
+                if (!hasTable(con, "upi_handles") || !hasTable(con, "billers")) {
+                    STATUS = "RUNNING_" + step;
+                    runSqlFile(con, new File(dir, step));
+                }
+            } catch (Exception stepErr) {
+                STATUS = "ERR:" + step + ":" + safeMsg(stepErr.getMessage());
+                System.err.println("[unity-db-bootstrap] " + STATUS);
+                stepErr.printStackTrace();
+                return;
             }
 
-            System.out.println("[unity-db-bootstrap] Database READY! Users=" + countUsers(con)
-                    + ", upi_handles=" + (hasTable(con, "upi_handles") ? "OK" : "MISSING"));
+            int tables = countTables(con);
+            int users = countUsers(con);
+            int branches = countRows(con, "branches");
+            STATUS = "OK:tables=" + tables + ",users=" + users + ",branches=" + branches
+                    + ",upi=" + (hasTable(con, "upi_handles") ? "1" : "0");
+            System.out.println("[unity-db-bootstrap] " + STATUS);
         } catch (Exception e) {
+            STATUS = "ERR_OUTER:" + safeMsg(e.getMessage());
             System.err.println("[unity-db-bootstrap] FAILED: " + e.getMessage());
             e.printStackTrace();
+        }
+    }
+
+    private String safeMsg(String m) {
+        if (m == null) {
+            return "unknown";
+        }
+        String s = m.replaceAll("[^A-Za-z0-9 _.:,;()'/-]", " ").trim();
+        return s.length() > 140 ? s.substring(0, 140) : s;
+    }
+
+    private int countTables(Connection con) throws SQLException {
+        int count = 0;
+        try (Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery("SHOW TABLES")) {
+            while (rs.next()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private int countRows(Connection con, String tableName) throws SQLException {
+        try (Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM `" + tableName + "`")) {
+            return rs.next() ? rs.getInt(1) : 0;
         }
     }
 
@@ -123,7 +173,7 @@ public class DatabaseBootstrapListener implements ServletContextListener {
                 } catch (SQLException e) {
                     // Ignore benign duplicate-column / already-exists errors on partial retries
                     int code = e.getErrorCode();
-                    if (code == 1060 || code == 1061 || code == 1050) {
+                    if (code == 1060 || code == 1061 || code == 1050 || code == 1062) {
                         System.out.println("[unity-db-bootstrap] Skipping existing schema object (" + code + ") in " + file.getName());
                     } else {
                         String preview = trimmed.length() > 140 ? trimmed.substring(0, 140) + "..." : trimmed;
